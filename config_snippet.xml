@@ -1,0 +1,4 @@
+<core>
+<emucore name="SH Launcher" file="libemu_sh.so" />
+<supported_extensions>SH</supported_extensions>
+</core>
