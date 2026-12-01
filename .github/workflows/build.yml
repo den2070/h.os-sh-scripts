@@ -1,0 +1,22 @@
+name: build-sh-core
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MIPS cross compiler
+        run: sudo apt-get update && sudo apt-get install -y gcc-mipsel-linux-gnu
+      - name: Build
+        run: make
+      - name: Check result
+        run: |
+          file libemu_sh.so
+          readelf -A libemu_sh.so | grep -i 'FP ABI'
+          mipsel-linux-gnu-objdump -T libemu_sh.so | grep -o 'GLIBC_[0-9.]*' | sort -uV
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libemu_sh
+          path: libemu_sh.so
